@@ -702,6 +702,9 @@ a.canal:hover { translate: 0 -3px; }
   .cap { bottom: 7vh; }
   .cap-texto { font-size: 17px; }
   .escena-planta .cap-inicio { top: calc(126px + 5vh); }
+  /* Primer video: las tres leyendas aparecen centradas en la parte visible del video
+     (translate se suma al transform con que GSAP las desliza). */
+  .escena-portada .cap { top: calc(50% + 54px); bottom: auto; translate: 0 -50%; }   /* +54px: mitad de la cabecera (108px), que tapa la parte de arriba */
 }
 @media (max-height: 520px) {
   .cap { bottom: 5vh; }
