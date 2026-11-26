@@ -246,6 +246,14 @@ section { scroll-margin-top: 150px; }
    la parte destacada en cursiva dorada y cada palabra sube desde una ranura al aparecer
    (las envuelve src/inicio.js en .palabra). */
 .escena h1, .escena h2 { text-transform: uppercase; }
+/* Los títulos de las tres escenas comparten el tamaño de «SE DOBLA, no se quiebra». En celular y
+   tablet crecen hasta donde entra entera la palabra más larga («RESISTENTES.», unas 7 veces el
+   tamaño de la letra) en el ancho útil (90vw); con el celular en horizontal manda la altura. */
+.escena h1, .escena h2 { font-size: clamp(48px, 6.6vw, 112px); line-height: .9; }
+@media (max-width: 1024px) {
+  .escena h1, .escena h2 { font-size: min(12.5vw, 96px); }
+}
+@media (max-height: 520px) { .escena h1, .escena h2 { font-size: 12vh; } }
 /* Sobre el video, un poco más de peso y una sombra suave para que se lea sobre cualquier escena. */
 .escena h1, .escena h2 { font-weight: 600; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 .escena h1 em, .escena h2 em { text-transform: none; }
@@ -262,16 +270,16 @@ section { scroll-margin-top: 150px; }
 .cap-der .cap-texto { margin-left: auto; }
 .cap-num { margin: 0 0 10px; font: italic 500 clamp(26px, 2.4vw, 38px)/1 var(--titulos); color: var(--dorado); }
 .cap-num::after { content: "."; }
-.cap-lado h2 { font-size: clamp(42px, 6vw, 96px); line-height: .92; color: #fff; }
+.cap-lado h2 { color: #fff; }
 .cap-texto { margin: 18px 0 0; max-width: 520px; font-size: clamp(17px, 1.4vw, 21px); font-weight: 400; color: #efe5d8; }
 .cap .boton { margin-top: 24px; }
-.portada h1 { font-size: clamp(48px, 6.6vw, 112px); line-height: .9; }
 .portada h1 em, .escena .titulo em { font-style: italic; font-weight: 400; color: var(--dorado); }
 .portada .bajada { color: #efe5d8; }
 /* Portada: en pantallas anchas el texto de inicio va a la derecha, como en el sitio b. */
 .escena-portada .cap-inicio { left: auto; max-width: min(46vw, 640px); text-align: right; }
 .escena-portada .cap-inicio .bajada { margin-left: auto; }
 .escena-portada .cap-inicio .botones { justify-content: flex-end; }
+@media (max-width: 1024px) { .escena-portada .cap-inicio { left: var(--gutter); max-width: none; } }   /* el título grande necesita todo el ancho */
 .indicacion { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 26px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #efe5d8; }
 .indicacion span { width: 2px; height: 34px; background: linear-gradient(var(--dorado), transparent); animation: bajar 1.6s infinite; }
 @keyframes bajar { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
@@ -410,7 +418,6 @@ section { scroll-margin-top: 150px; }
 
 /* Video final: marco redondeado a lo ancho de la columna */
 /* Polipropileno: título grande abajo a la izquierda, como el de la portada. */
-.escena .titulo.grande { font-size: clamp(48px, 6.6vw, 112px); line-height: .9; }
 .escena-pp .cap-inicio { max-width: 760px; }
 .escena-pp .cap-inicio .bajada { color: #efe5d8; }
 /* Textos arriba (bajo el menú) y velo solo arriba, para que la lámina de abajo se vea completa. */
@@ -693,20 +700,16 @@ a.canal:hover { translate: 0 -3px; }
 @media (max-width: 640px) {
   .acciones-movil .botones { grid-template-columns: 1fr; }
   .cap { bottom: 7vh; }
-  .cap-lado h2 { font-size: clamp(34px, 10vw, 46px); }
   .cap-texto { font-size: 17px; }
   .escena-planta .cap-inicio { top: calc(126px + 5vh); }
 }
 @media (max-height: 520px) {
   .cap { bottom: 5vh; }
-  .portada h1 { font-size: 12vh; }
-  .cap-lado h2 { font-size: 10vh; }
   .cap-texto { margin-top: 6px; font-size: 16px; }
   .cap-num { margin-bottom: 2px; font-size: 16px; }
   .cap .boton { margin-top: 10px; }
   .indicacion { display: none; }
   .escena-planta .cap-inicio { top: calc(120px + 3vh); }
-  .escena .titulo { font-size: 9vh; }
   .acciones-movil { padding-inline: max(var(--gutter), calc((100% - var(--ancho)) / 2)); }
   .acciones-movil .botones { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
 }
