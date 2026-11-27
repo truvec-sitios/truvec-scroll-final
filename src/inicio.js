@@ -1,8 +1,6 @@
 // =============================================================================
 // INICIO (index.html): menú y pie (comun.js), mapa de sucursales y los tres
 // videos de scroll (fotogramas en public/frames/, dibujados por secuencia.js).
-// En celulares y tablets las tres escenas son videos normales (public/video/), ver
-// «ESCENAS EN CELULAR Y TABLET» más abajo.
 // El mapa se carga recién cuando su sección se acerca a la pantalla, para que
 // la portada (video) cargue primero.
 // =============================================================================
@@ -16,9 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const celular = innerWidth < 768;
-// Pantallas táctiles y anchos de tablet: el scroll con fotogramas no se movía fluido en
-// el celular (pendiente desde tejas-tru0), así que ahí las escenas son videos normales.
-const tactil = matchMedia('(max-width: 1024px), (pointer: coarse)').matches;
 const PASO = celular ? 2 : 1;   // en celular, 1 de cada 2 fotogramas (menos descarga y memoria)
 const FPS = 24;                 // con movimiento reducido, los videos se reproducen solos a 24 por segundo
 const fondo = (el, carpeta, focoY = 0.5) => {
@@ -96,66 +91,7 @@ const partirPalabras = (titulo) => {
   return titulo.querySelectorAll('.palabra > span');
 };
 
-// Leyendas de una escena: aparecen y se van en su tramo de la línea de tiempo tl.
-const armarLeyendas = (escena, tl) => {
-  escena.querySelectorAll('[data-tramo]').forEach((el) => {
-    const [a, b] = el.dataset.tramo.split(',').map(Number);
-    const desde = quieto ? 0 : el.classList.contains('cap-der') ? 60 : -60;
-    const palabras = quieto ? [] : partirPalabras(el.querySelector('h1, h2'));
-    if (a > 0) {
-      tl.fromTo(el, { autoAlpha: 0, x: desde }, { autoAlpha: 1, x: 0 }, a);
-      if (palabras.length) tl.fromTo(palabras, { yPercent: 110 }, { yPercent: 0, duration: 0.05, stagger: 0.008 }, a);
-    } else if (palabras.length) {
-      // La primera leyenda ya está a la vista: sus palabras suben solas al cargar.
-      gsap.from(palabras, { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.2 });
-    }
-    if (b < 1) tl.to(el, { autoAlpha: 0, x: -desde / 2 }, b - 0.04);
-  });
-  tl.set({}, {}, 1);
-};
-
-// ---------------------------------------------------------------------------
-// ESCENAS EN CELULAR Y TABLET: en lugar del canvas va un <video> en bucle y sin
-// sonido (public/video/<carpeta>.mp4; <carpeta>-movil.mp4 en menos de 768 px), que se
-// reproduce sólo mientras se ve. Las leyendas siguen el tiempo del video. Si el video
-// es corto (el de polipropileno dura 2 s), las leyendas se reparten en varias vueltas
-// para durar unos 8 s y que dé tiempo a leerlas.
-// ---------------------------------------------------------------------------
-const escenaConVideo = (escena) => {
-  const carpeta = escena.dataset.frames;
-  const video = document.createElement('video');
-  video.muted = true;
-  video.loop = true;
-  video.playsInline = true;
-  video.preload = 'metadata';
-  video.setAttribute('aria-hidden', 'true');
-  video.poster = `${import.meta.env.BASE_URL}frames/${carpeta}/f001.webp`;
-  video.src = `${import.meta.env.BASE_URL}video/${carpeta}${celular ? '-movil' : ''}.mp4`;
-  escena.querySelector('canvas').replaceWith(video);
-  const tl = gsap.timeline({ paused: true, defaults: { ease: 'none', duration: 0.04 } });
-  armarLeyendas(escena, tl);
-  let vueltas = 1;
-  let vuelta = 0;
-  let antes = 0;
-  let cuadro = 0;
-  video.addEventListener('loadedmetadata', () => { vueltas = Math.max(1, Math.round(8 / video.duration)); });
-  const seguir = () => {
-    const t = video.currentTime;
-    if (t < antes) vuelta = (vuelta + 1) % vueltas;   // el video volvió a empezar
-    antes = t;
-    if (video.duration) tl.progress((vuelta + t / video.duration) / vueltas);
-    cuadro = requestAnimationFrame(seguir);
-  };
-  video.addEventListener('play', () => { cancelAnimationFrame(cuadro); seguir(); });
-  video.addEventListener('pause', () => cancelAnimationFrame(cuadro));
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) video.play().catch(() => {});
-    else video.pause();
-  }, { threshold: 0.25 }).observe(escena);
-};
-
 $$('.escena').forEach((escena) => {
-  if (tactil) return escenaConVideo(escena);
   let secuencia = null;
   let avance = 0;
   // data-fin: punto del recorrido en que termina el video; desde ahí el último
@@ -187,13 +123,26 @@ $$('.escena').forEach((escena) => {
       onToggle: ({ isActive }) => { if (!isActive && secuencia) secuencia.liberar(); },
     },
   });
-  armarLeyendas(escena, tl);
+  escena.querySelectorAll('[data-tramo]').forEach((el) => {
+    const [a, b] = el.dataset.tramo.split(',').map(Number);
+    const desde = quieto ? 0 : el.classList.contains('cap-der') ? 60 : -60;
+    const palabras = quieto ? [] : partirPalabras(el.querySelector('h1, h2'));
+    if (a > 0) {
+      tl.fromTo(el, { autoAlpha: 0, x: desde }, { autoAlpha: 1, x: 0 }, a);
+      if (palabras.length) tl.fromTo(palabras, { yPercent: 110 }, { yPercent: 0, duration: 0.05, stagger: 0.008 }, a);
+    } else if (palabras.length) {
+      // La primera leyenda ya está a la vista: sus palabras suben solas al cargar.
+      gsap.from(palabras, { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.2 });
+    }
+    if (b < 1) tl.to(el, { autoAlpha: 0, x: -desde / 2 }, b - 0.04);
+  });
+  tl.set({}, {}, 1);
   if (quieto) {
     tl.timeScale(1 / (+escena.dataset.total / FPS));
     new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause())).observe(escena);
   }
 });
-if (!quieto && !tactil) document.body.classList.add('wa-oculto');
+if (!quieto) document.body.classList.add('wa-oculto');
 
 // ---------------------------------------------------------------------------
 // MATERIALES: pestañas (teclado: flechas, Inicio y Fin). Mientras la sección está
