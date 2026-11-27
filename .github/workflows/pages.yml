@@ -1,5 +1,5 @@
 # Publica el sitio en GitHub Pages en cada push a main.
-# Dirección: https://hdquimbiulco.github.io/tejas2-pages-scroll-cafe/
+# Dirección: https://truvec-sitios.github.io/truvec-scroll-final/
 name: Publicar en GitHub Pages
 
 on:
@@ -31,7 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_BASE: /tejas2-pages-scroll-cafe/
+          VITE_BASE: /truvec-scroll-final/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
