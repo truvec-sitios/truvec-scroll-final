@@ -119,9 +119,9 @@ const armarLeyendas = (escena, tl) => {
 // POLIPROPILENO Y PLANTA EN CELULAR Y TABLET: en lugar del canvas va un <video> en bucle y sin
 // sonido (public/video/<carpeta>.mp4; <carpeta>-movil.mp4 en menos de 768 px), que se
 // reproduce mientras se ve al menos la mitad y se pausa al pasar a otra sección. Las
-// leyendas siguen el tiempo del video. Si el video
-// es corto (el de polipropileno dura 2 s), las leyendas se reparten en varias vueltas
-// para durar unos 8 s y que dé tiempo a leerlas.
+// leyendas siguen el tiempo del video. El de polipropileno es el del sitio alternativo
+// (polimedio, medioes y poli1, 34 s). Si un video fuera corto, las leyendas se
+// reparten en varias vueltas para durar unos 8 s y que dé tiempo a leerlas.
 // ---------------------------------------------------------------------------
 const escenaConVideo = (escena) => {
   const carpeta = escena.dataset.frames;
