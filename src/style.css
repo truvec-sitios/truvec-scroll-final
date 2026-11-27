@@ -685,7 +685,8 @@ a.canal:hover { translate: 0 -3px; }
   .dos-columnas, .tarjeta-foto, .ficha, .mapa-rejilla, .llamado-tarjeta, .contacto-rejilla { grid-template-columns: 1fr; }
   .ficha-foto { position: static; aspect-ratio: 4 / 3; }
   /* Misión y visión: una columna, raya e íconos a la izquierda */
-  .mision-vision { grid-template-columns: 1fr; row-gap: 22px; padding-left: 30px; }
+  /* margen de 12 px: el ícono (56 px) va centrado sobre la raya y no se corta en el borde */
+  .mision-vision { grid-template-columns: 1fr; row-gap: 22px; padding-left: 30px; margin-left: 12px; }
   .mision-vision::before { left: 0; }
   .mv-foto, .mv-texto { padding: 0 0 0 30px; }
   .mv-texto > .ico { left: -58px; right: auto; top: 0; translate: none; width: 56px; height: 56px; padding: 14px; }
