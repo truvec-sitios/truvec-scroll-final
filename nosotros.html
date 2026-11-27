@@ -8,7 +8,7 @@
   <meta name="description" content="Quiénes son Truvec e IFT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body data-pagina="nosotros">
@@ -21,7 +21,7 @@
   </div>
 </div>
 <!-- VIDEO INSTITUCIONAL (public/video/spot.mp4, 65 s, con sonido; spot-movil.mp4 en celular).
-     src/nosotros.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
+     src/videoConSonido.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
      El navegador sólo deja arrancar con sonido si la persona ya tocó la página: si no,
      arranca en silencio y el botón «Activar sonido» lo enciende. -->
 <section class="seccion oscura seccion-spot" aria-labelledby="spot-titulo">
@@ -65,6 +65,30 @@
     <figure class="mv-foto mv-mision-foto" data-entra><img src="/img/nuevas/empleado-mision.webp" alt="Empleada de Truvec con casco en la planta" loading="lazy" style="object-position: center 25%"></figure>
   </div>
   <p class="nota pendiente" style="text-align: center; margin-top: 40px">Textos de ejemplo: falta la misión y la visión oficiales.</p>
+</section>
+<!-- SEGUNDO VIDEO (public/video/trudiego.mp4, 63 s, con sonido; trudiego-movil.mp4 en celular),
+     después de misión y visión. Mismo reproductor que el de arriba (src/videoConSonido.js). -->
+<section class="seccion oscura seccion-spot" aria-labelledby="video2-titulo">
+  <header class="cabecera centrada" data-entra>
+    <p class="etiqueta">Llegó Truvec</p>
+    <h2 class="titulo" id="video2-titulo">Nueva generación <em>de cubiertas.</em></h2>
+    <p class="bajada">Desde la planta: teja de PVC, policarbonato y polipropileno de Truvec, con precios de lanzamiento.</p>
+  </header>
+  <figure class="spot" data-entra>
+    <video class="spot-video" playsinline preload="none" poster="/video/trudiego.webp" aria-label="Video de Truvec en la planta">
+      <source src="/video/trudiego-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/video/trudiego.mp4" type="video/mp4">
+    </video>
+    <div class="spot-controles">
+      <button type="button" class="spot-boton spot-sonido" aria-pressed="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-sin-sonido"/></svg><span>Activar sonido</span>
+      </button>
+      <button type="button" class="spot-boton spot-pausa" aria-label="Pausar el video">
+        <svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg>
+      </button>
+    </div>
+    <div class="spot-avance" aria-hidden="true"><span></span></div>
+  </figure>
 </section>
 <section class="seccion gris-claro">
   <header class="cabecera"><p class="etiqueta">Lo que nos guía</p><h2 class="titulo">Tres <em>compromisos.</em></h2></header>

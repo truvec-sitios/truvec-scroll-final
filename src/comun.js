@@ -84,20 +84,10 @@ const EMPRESA = [
   ['sucursales', 'Sucursales', 'Mapa con las ciudades'],
 ];
 
-// Franja verde de arriba con tres accesos directos (pedido de Henry: «navpon»)
-const ACCESOS = [
-  ['sucursales.html', 'i-mano', 'Distribuidores'],
-  ['nosotros.html#instaladores', 'i-casco', 'Club del instalador'],
-  ['cotizar.html', 'i-factura', 'Cotizar'],
-];
-
 const cabecera = () => `
 <div class="cabecera-fija">
-<div class="franja">
-  ${ACCESOS.map(([href, ico, texto]) => `<a class="pastilla" href="${href}">${icono(ico)}${texto}</a>`).join('')}
-</div>
 <header class="barra">
-  <a href="index.html" class="logo" aria-label="Truvec, de IFT: ir al inicio">Truvec<sub>IFT</sub></a>
+  <a href="index.html" class="logo" aria-label="Truvec: ir al inicio"><img src="${import.meta.env.BASE_URL}img/marca/final-fondo-oscuro.svg" alt="Truvec" width="91" height="56"></a>
   <nav class="menu" id="menu" aria-label="Menú principal">
     <a href="index.html" data-pagina="inicio">Inicio</a>
     <div class="desplegable" data-pagina="productos producto">
@@ -121,10 +111,12 @@ const cabecera = () => `
         </div>`).join('')}
       </div>
     </div>
+    <a href="sucursales.html">Distribuidores</a>
+    <a href="nosotros.html#instaladores">Club del instalador</a>
     <a href="contacto.html" data-pagina="contacto">Contacto</a>
   </nav>
   <a class="barra-fono" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icono('i-fono')}</a>
-  <a href="cotizar.html" class="boton boton-oscuro boton-cotizar">Cotizar</a>
+  <a href="cotizar.html" class="boton boton-cotizar">Cotizar</a>
   <button type="button" class="menu-boton" aria-controls="menu" aria-expanded="false"><span></span><span></span><span class="oculto">Menú</span></button>
 </header>
 </div>

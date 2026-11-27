@@ -6,7 +6,7 @@
      60 % neutros claros (--claro, --blanco) para que destaquen las fotos;
      30 % azul marino del fondo del logo (--marino) en barra, bloques oscuros y pie;
      10 % naranja del logo (--acento) en botones, cursivas de los títulos y rótulos.
-   El verde y la teja del logo quedan para detalles (franja de accesos, palabras resaltadas).
+   El verde y la teja del logo quedan para detalles (palabras resaltadas).
    Las secciones oscuras llevan la clase .oscura: redefine las mismas variables
    (--fondo, --texto, --suave…), así cada bloque se pinta igual en claro u oscuro.
     1. VARIABLES                        9. NOSOTROS (misión y visión) Y SOSTENIBILIDAD
@@ -29,7 +29,6 @@
   --marino-3: #2b4b61;
   --acento: #f58a45;       /* naranja del logo: botones, rótulos y cursivas */
   --acento-osc: #b4501c;   /* naranja legible sobre fondo claro */
-  --verde: #14532d;        /* verde del logo, oscurecido: franja de accesos */
   --terracota: #d6605a;    /* teja del logo (IFT, palabras resaltadas) */
   --gris-medio: #788199;   /* costados del video de la portada (paleta de Henry) */
   --gris-tiene: #a3a8b7;   /* «Truvec lo tiene todo» (paleta de Henry) */
@@ -51,7 +50,6 @@
   --ancho: 1240px;
   --radio: 20px;
   --titulos: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;   /* serifa Didone: astas gruesas y trazos finos */
-  --menu: "Cormorant Garamond", Garamond, Georgia, serif;          /* serifa garalda, alta y fina: opciones del menú */
 }
 /* Bloque oscuro: mismas variables, en azul marino */
 .oscura {
@@ -140,67 +138,69 @@ section { scroll-margin-top: 150px; }
 [data-entra] { opacity: 0; translate: 0 24px; transition: opacity .7s, translate .7s; }
 [data-entra].visto { opacity: 1; translate: 0 0; }
 
-/* 3. CABECERA: FRANJA VERDE, BARRA BLANCA Y DESPLEGABLES -------------------- */
+/* 3. CABECERA: CÁPSULA FLOTANTE Y DESPLEGABLES -----------------------------
+   Mismo menú que el sitio industrial (pedido de Henry, «igual»), en los colores de este
+   sitio: cápsula translúcida en azul marino que flota sobre la página, con el logo final
+   a la izquierda. La página actual lleva un punto naranja bajo su nombre; los
+   desplegables caen como tarjetas redondeadas del ancho de la cápsula. */
 .cabecera-fija { position: fixed; z-index: 40; top: 0; left: 0; right: 0; }
-.franja { display: flex; justify-content: flex-end; gap: 10px; padding: 7px var(--gutter); background: var(--verde); }
-.pastilla { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 999px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: .02em; transition: background .2s, color .2s; }
-.pastilla:hover { background: var(--acento); border-color: var(--acento); color: var(--marino); }
-.barra { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px var(--gutter); background: var(--marino); box-shadow: 0 14px 30px -20px rgba(11, 34, 48, .7); }
-.barra .logo { color: #fff; }
-.barra .logo sub { color: var(--acento); }
-.menu { display: flex; align-items: center; gap: 2px; margin-inline: auto; }
-.menu > a, .desplegable > button {
-  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: 0; background: none; cursor: pointer;
-  font: 600 23px/1.1 var(--menu); letter-spacing: .01em; color: #dbe5ec; text-decoration: none; transition: color .2s;
+.barra {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  margin: 10px max(12px, calc((100% - var(--ancho)) / 2 - 24px)) 0; padding: 7px 7px 7px 20px; border-radius: 22px;
+  background: rgba(11, 34, 48, .86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(245, 138, 69, .22), 0 18px 40px -22px rgba(11, 34, 48, .85);
 }
-.menu > a:hover, .desplegable > button:hover, .desplegable.abierto > button { color: #fff; }
-/* Página actual: subrayada, como «Home» en la plantilla */
-.menu > a.actual, .desplegable.actual > button { color: #fff; text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.logo { display: block; flex: none; line-height: 0; }
+.logo img { height: 56px; width: auto; }
+.menu { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
+.menu > a, .desplegable > button {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border: 0; border-radius: 14px; background: none; cursor: pointer;
+  font: 600 15.5px/1.2 "Manrope", sans-serif; letter-spacing: .02em; color: #fff; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s;
+}
+.menu > a:hover, .desplegable > button:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.desplegable.abierto > button { background: rgba(245, 138, 69, .14); color: var(--acento); }
+/* Página actual: en naranja, con un punto debajo */
+.menu > a.actual, .desplegable.actual > button { color: var(--acento); }
+.menu > a.actual::after, .desplegable.actual > button::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--acento); translate: -50% 0; }
 .desplegable > button .ico { width: 16px; height: 16px; transition: transform .2s; }
 .desplegable.abierto > button .ico { transform: rotate(180deg); }
-.barra-fono { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--acento); color: var(--marino); }
-.barra-fono .ico { width: 22px; height: 22px; }
+.barra-fono { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 15px; background: rgba(245, 138, 69, .14); color: var(--acento); box-shadow: inset 0 0 0 1px rgba(245, 138, 69, .3); transition: background .2s, color .2s; }
+.barra-fono:hover { background: var(--acento); color: var(--marino); }
+.barra-fono .ico { width: 20px; height: 20px; }
 .boton-cotizar { padding: 15px 28px; }
-.barra .boton-cotizar { background: var(--claro); color: var(--marino); }
+.barra .boton-cotizar { border-radius: 16px; background: var(--acento); color: var(--marino); }
 .menu-boton { display: none; }
 
-/* Desplegables: tarjeta blanca que cae bajo la barra */
+/* Desplegables: tarjeta clara, redondeada, del ancho de la cápsula */
 .panel {
-  position: absolute; top: calc(100% + 10px); z-index: 2;
-  display: none; padding: 20px; border-radius: var(--radio);
-  background: var(--blanco); color: var(--texto); box-shadow: 0 0 0 1px var(--linea), 0 30px 60px -24px rgba(11, 34, 48, .45);
+  position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + 10px);
+  display: none; padding: 26px 28px; border-radius: 22px;
+  background: var(--claro); color: var(--texto); box-shadow: 0 0 0 1px var(--linea), 0 34px 60px -26px rgba(11, 34, 48, .55);
 }
-/* Puente invisible entre la barra y la tarjeta: el mouse no «sale» al bajar */
-.panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; }
-.desplegable.abierto .panel { display: grid; animation: caer .2s ease-out; }
-@keyframes caer { from { opacity: 0; translate: 0 -6px; } }
-.panel-banda {
-  /* Franja a todo el ancho bajo la barra, en el gris de «Truvec lo tiene todo» (Productos y Empresa) */
-  left: 0; right: 0; top: 100%; grid-template-columns: repeat(3, 1fr) auto; gap: 0;
-  padding: 30px max(var(--gutter), calc((100% - var(--ancho)) / 2)); border-radius: 0;
-  background: var(--gris-tiene); box-shadow: 0 24px 40px -24px rgba(11, 34, 48, .6);
-  border-top: 3px solid var(--acento);
-}
-.panel-banda::before { height: 14px; }
-.panel-empresa { grid-template-columns: repeat(3, 1fr); }
-.panel-grupo { display: grid; align-content: start; gap: 14px; padding: 4px 34px; }
-.panel-grupo:first-child { padding-left: 0; }
-/* Separación metálica: línea de acero cepillado entre columnas */
-.panel-grupo + .panel-grupo, .panel-todos {
-  border-left: 2px solid transparent;
-  border-image: linear-gradient(180deg, rgba(255, 255, 255, 0), #eef0f4 18%, #6f7482 50%, #eef0f4 82%, rgba(255, 255, 255, 0)) 1;
-}
-.panel-titulo { font: italic 600 27px/1.1 var(--menu); color: var(--marino); text-decoration: none; }
+/* Puente invisible entre la cápsula y la tarjeta: el mouse no «sale» al bajar */
+.panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; }
+.desplegable.abierto .panel { display: grid; animation: caer .22s ease-out; }
+@keyframes caer { from { opacity: 0; translate: 0 -8px; } }
+.panel-banda { grid-template-columns: repeat(3, 1fr) auto; gap: 0; }
+.panel-empresa { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.panel-grupo { display: grid; align-content: start; gap: 12px; padding: 4px 26px; }
+.panel-grupo:first-child { padding-left: 4px; }
+.panel-banda .panel-grupo + .panel-grupo { border-left: 1px solid var(--linea); }
+/* Empresa: cada página en su tarjeta blanca */
+.panel-empresa .panel-grupo { padding: 18px 20px; border-radius: 16px; background: var(--blanco); transition: translate .2s, box-shadow .2s; }
+.panel-empresa .panel-grupo:hover { translate: 0 -3px; box-shadow: 0 14px 28px -18px rgba(11, 34, 48, .5); }
+.panel-titulo { font: italic 600 22px/1.1 var(--titulos); color: var(--texto); text-decoration: none; }
 .panel-titulo::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 9px; border-radius: 2px; background: var(--c); }
-.panel-grupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.panel-grupo li a, .panel-titulo, .panel-todos { position: relative; }
-.panel-grupo li a { display: inline-block; padding: 3px 0; font: 600 21px/1.25 var(--menu); color: #1a2b36; text-decoration: none; }
-/* Al pasar el cursor: raya naranja que crece, como la del menú de la página actual */
-.panel-grupo li a::after, .panel-todos::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 2px; background: var(--acento); scale: 0 1; transform-origin: left; transition: scale .25s ease; }
-.panel-grupo li a:hover, .panel-titulo:hover, .panel-todos:hover { color: #000; }
-.panel-grupo li a:hover::after, .panel-todos:hover::after { scale: 1 1; }
-.panel-todos { align-self: start; display: inline-flex; align-items: center; gap: 8px; margin-left: 0; padding: 4px 0 6px 34px; font: italic 600 22px/1.2 var(--menu); color: var(--marino); text-decoration: none; }
-.panel-todos::after { left: 34px; width: calc(100% - 34px); }
+.panel-grupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.panel-grupo li a { position: relative; display: inline-block; padding: 5px 0; font-size: 15px; font-weight: 600; color: var(--suave); text-decoration: none; transition: translate .2s, color .2s; }
+/* Al pasar el cursor: el enlace se corre y aparece un punto del color de la categoría */
+.panel-grupo li a::before { content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c); opacity: 0; transition: opacity .2s; }
+.panel-grupo li a:hover { translate: 12px 0; color: var(--texto); }
+.panel-grupo li a:hover::before { opacity: 1; }
+.panel-titulo:hover { color: var(--suave); }
+.panel-todos { align-self: start; display: inline-flex; align-items: center; gap: 8px; margin-left: 26px; padding: 13px 18px; border-radius: 14px; background: var(--marino); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .04em; text-decoration: none; transition: background .2s; }
+.panel-todos:hover { background: var(--marino-2); }
+.panel-todos .ico { color: var(--acento); }
 
 .wa { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: flex; align-items: center; text-decoration: none; }
 .wa-texto { padding: 13px 22px 13px 24px; margin-right: -18px; border-radius: 999px 0 0 999px; background: var(--blanco); color: var(--marino); font-weight: 800; font-size: 17px; box-shadow: 0 10px 30px -12px rgba(11, 34, 48, .5); }
@@ -498,6 +498,9 @@ section { scroll-margin-top: 150px; }
 .seccion-spot { --fondo: #071823; position: relative; overflow: hidden; isolation: isolate; background: #071823; }   /* más oscuro que la misión y visión que sigue */
 .seccion-spot::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 58%; width: min(1100px, 110vw); aspect-ratio: 16 / 9; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(245, 138, 69, .22), transparent); }
 .spot { position: relative; max-width: 1080px; margin: 0 auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px; background: #000; box-shadow: 0 0 0 1px rgba(245, 138, 69, .3), 0 40px 80px -40px rgba(0, 0, 0, .9); }
+/* Borde de los dos videos de Nosotros (pedido de Henry): naranja intenso en las esquinas
+   que se aclara hacia el centro de cada lado. El fondo negro va sólo dentro del borde. */
+.spot { border: 10px solid transparent; background: linear-gradient(#000, #000) padding-box, linear-gradient(135deg, var(--acento), rgba(245, 138, 69, .18) 30%, rgba(245, 138, 69, .18) 70%, var(--acento)) border-box; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
 .spot-video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .spot-controles { position: absolute; left: 18px; bottom: 22px; display: flex; gap: 10px; }
 .spot-boton { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border: 0; border-radius: 15px; cursor: pointer; font: 700 15px/1 "Manrope", sans-serif; letter-spacing: .03em; color: #fff; background: rgba(11, 34, 48, .62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, color .2s; }
@@ -510,7 +513,7 @@ section { scroll-margin-top: 150px; }
 .spot-avance { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .15); }
 .spot-avance span { display: block; height: 100%; background: var(--acento); scale: 0 1; transform-origin: left; }
 @media (max-width: 640px) {
-  .spot { border-radius: 16px; }
+  .spot { border-radius: 16px; border-width: 6px; }
   .spot-controles { left: 10px; bottom: 14px; gap: 8px; }
   .spot-boton { height: 42px; padding: 0 14px; font-size: 14px; }
   .spot-pausa { width: 42px; padding: 0; }
@@ -646,8 +649,14 @@ a.canal:hover { translate: 0 -3px; }
 /* 13. PANTALLAS MEDIANAS Y CELULAR ------------------------------------------ */
 @media (max-width: 1180px) {
   /* Tablets (también en horizontal) y celulares: las obras una debajo de otra */
-  .menu > a, .desplegable > button { padding-inline: 11px; font-size: 21px; }
+  .menu > a, .desplegable > button { padding-inline: 11px; font-size: 16px; }
   .barra-fono { display: none; }
+}
+/* Entre 1001 y 1100 px el menú lleva seis opciones: más juntas para caber en una fila */
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .menu { gap: 0; }
+  .menu > a, .desplegable > button { padding-inline: 8px; font-size: 14.5px; }
+  .barra .boton-cotizar { padding-inline: 18px; }
 }
 @media (max-width: 1100px) {
   .linea-tiempo { grid-template-columns: repeat(2, 1fr); }
@@ -659,26 +668,35 @@ a.canal:hover { translate: 0 -3px; }
 @media (max-width: 1000px) {
   .tiene-todo { grid-template-columns: 1fr; }
   .tiene-todo h2 { padding: 0 0 16px; border-right: 0; border-bottom: 1px solid var(--linea); text-align: center; }
+  /* Menú del celular: pantalla completa en el color de la barra, opciones grandes en la serifa y numeradas */
   .menu {
-    position: fixed; inset: 0; z-index: -1; display: none; flex-direction: column; align-items: stretch; gap: 4px;
-    margin: 0; padding: 140px 20px 40px; overflow-y: auto; background: var(--claro);
+    position: fixed; inset: 0; z-index: -1; display: none; flex-direction: column; align-items: stretch; gap: 0;
+    margin: 0; padding: 140px 22px 40px; overflow-y: auto; background: var(--marino); counter-reset: opcion;
   }
   .barra.abierta .menu { display: flex; }
-  .barra.abierta { position: static; }
-  .menu > a, .desplegable > button { width: 100%; justify-content: space-between; padding: 14px 18px; font-size: 32px; color: var(--texto); border-radius: 14px; background: var(--blanco); }
-  .menu > a.actual, .desplegable.actual > button { text-decoration: none; box-shadow: inset 4px 0 0 var(--acento); }
-  .menu > a:hover, .desplegable > button:hover, .desplegable.abierto > button, .menu > a.actual, .desplegable.actual > button { color: var(--texto); }
+  /* backdrop-filter haría que el menú fijo quedara encerrado en la cápsula */
+  .barra.abierta { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--marino); }
+  .menu > a, .desplegable > button {
+    width: 100%; justify-content: flex-start; gap: 16px; padding: 18px 4px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, .12);
+    font: 500 clamp(26px, 7vw, 34px)/1.1 var(--titulos); font-variation-settings: "opsz" 20; letter-spacing: 0; color: #fff;
+  }
+  .menu > a::before, .desplegable > button::before { counter-increment: opcion; content: "0" counter(opcion); font: 800 12px/1 "Manrope", sans-serif; letter-spacing: .16em; color: var(--acento); }
+  .menu > a:hover, .desplegable > button:hover, .desplegable.abierto > button { background: none; color: var(--acento); }
+  .menu > a.actual::after, .desplegable.actual > button::after { display: none; }
+  .desplegable > button .ico { margin-left: auto; width: 22px; height: 22px; }
   .boton-cotizar { margin-left: auto; padding: 13px 20px; }
-  .panel, .panel-empresa { position: static; translate: none; width: auto; margin: 4px 0 10px; padding: 10px; box-shadow: none; }
+  .panel, .panel-empresa { position: static; width: auto; margin: 8px 0 14px; padding: 6px 18px; border-radius: 16px; background: rgba(255, 255, 255, .06); color: #fff; box-shadow: none; }
   .panel::before { display: none; }
-  .panel-productos { grid-template-columns: 1fr; }
-  .panel-banda, .panel-empresa { grid-template-columns: 1fr; padding: 14px 18px; border-top: 0; border-radius: 14px; }
-  .panel-grupo, .panel-grupo:first-child { padding: 12px 0; }
-  .panel-grupo + .panel-grupo, .panel-todos { border-left: 0; border-top: 2px solid transparent; border-image: linear-gradient(90deg, rgba(255, 255, 255, 0), #eef0f4 18%, #6f7482 50%, #eef0f4 82%, rgba(255, 255, 255, 0)) 1; }
-  .panel-todos { padding: 12px 0 4px; }
-  .panel-todos::after { left: 0; width: 100%; }
-  .menu-boton { display: grid; gap: 6px; place-content: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); cursor: pointer; }
-  .menu-boton > span:not(.oculto) { width: 20px; height: 2px; background: #fff; transition: transform .25s; }
+  .panel-banda, .panel-empresa { grid-template-columns: 1fr; gap: 0; }
+  .panel-grupo, .panel-grupo:first-child, .panel-empresa .panel-grupo { padding: 14px 0; border-radius: 0; background: none; }
+  .panel-banda .panel-grupo + .panel-grupo, .panel-empresa .panel-grupo + .panel-grupo { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .panel-empresa .panel-grupo:hover { translate: none; box-shadow: none; }
+  .panel-titulo { color: #fff; font-size: 21px; }
+  .panel-grupo li a { color: #fff; font-size: 16px; }
+  .panel-grupo li a:hover, .panel-titulo:hover { color: var(--acento); }
+  .panel-todos { margin: 6px 0 14px; }
+  .menu-boton { display: grid; gap: 6px; place-content: center; flex: none; width: 46px; height: 46px; border: 0; border-radius: 15px; background: rgba(245, 138, 69, .16); cursor: pointer; }
+  .menu-boton > span:not(.oculto) { width: 20px; height: 2px; background: var(--acento); transition: transform .25s; }
   .abierta .menu-boton > span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
   .abierta .menu-boton > span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
   .pasos, .tarjetas, .canales, .opiniones { grid-template-columns: 1fr; }
@@ -696,10 +714,8 @@ a.canal:hover { translate: 0 -3px; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  .franja { justify-content: center; gap: 6px; padding: 6px 8px; }
-  .pastilla { padding: 4px 10px; font-size: 12px; gap: 5px; }
-  .pastilla .ico { display: none; }
-  .barra { padding: 10px 14px; gap: 10px; }
+  .barra { margin-top: 8px; padding: 6px 6px 6px 14px; gap: 8px; border-radius: 18px; }
+  .logo img { height: 42px; }
   .encabezado { padding-top: 126px; }
   .encabezado { padding-inline: 10px; }
   .llamado-tarjeta { padding: 40px 18px; }
@@ -761,11 +777,6 @@ a.canal:hover { translate: 0 -3px; }
   .escena-planta .cap-inicio { top: calc(120px + 3vh); }
   .acciones-movil { padding-inline: max(var(--gutter), calc((100% - var(--ancho)) / 2)); }
   .acciones-movil .botones { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
-}
-/* Celulares muy angostos (320–360 px): los botones de la franja verde caben en una línea. */
-@media (max-width: 360px) {
-  .pastilla { padding: 4px 8px; font-size: 11px; white-space: nowrap; }
-  .franja { gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
