@@ -14,9 +14,7 @@ const foto = (archivo, alt) => (archivo ? `<img src="${ruta(archivo)}" alt="${al
 
 document.title = `${p.nombre} · Truvec`;
 document.body.style.setProperty('--c', categoria.color);
-if (p.foto) $('[data-encabezado]').style.setProperty('--foto', `url(${ruta(p.foto)})`);
 $('[data-categoria]').textContent = categoria.nombre;
-$('[data-migas]').innerHTML = `<li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="productos.html#${categoria.id}">${categoria.nombre}</a></li><li aria-current="page">${p.nombre}</li>`;
 $('[data-foto]').innerHTML = foto(p.foto, p.nombre);
 $('[data-chip]').textContent = categoria.nombre;
 $('[data-nombre]').innerHTML = p.nombre + (p.ejemplo ? '<em class="etiqueta-ejemplo">Ejemplo</em>' : '');

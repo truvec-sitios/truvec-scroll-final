@@ -60,6 +60,10 @@ const ICONOS = `
 <symbol id="t-mas" viewBox="0 0 48 48"><rect x="8" y="8" width="13" height="13" rx="3"/><rect x="27" y="8" width="13" height="13" rx="3"/><rect x="8" y="27" width="13" height="13" rx="3"/><path d="M33.5 28v12M27.5 34h12"/></symbol>
 <!-- WhatsApp: relleno (no línea), por eso fill y stroke van en el path -->
 <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z"/></symbol>
+<symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-sin-sonido" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+<symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12Z"/></symbol>
 <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v1M4.9 4.9l.7.7M19.1 4.9l-.7.7"/></symbol>
 <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.5"/><circle cx="11" cy="13" r="1"/><path d="m11 13 9-9M17 4h3v3"/></symbol>
 <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></symbol>
@@ -111,7 +115,7 @@ const cabecera = () => `
       <button type="button" aria-expanded="false">Empresa${icono('i-abajo')}</button>
       <div class="panel panel-banda panel-empresa">
         ${EMPRESA.map(([p, t, d]) => `
-        <div class="panel-grupo" style="--c: var(--dorado)">
+        <div class="panel-grupo" style="--c: var(--acento)">
           <a class="panel-titulo" href="${p}.html">${t}</a>
           <ul><li><a href="${p}.html">${d}</a></li></ul>
         </div>`).join('')}
@@ -141,7 +145,7 @@ const columna = (titulo, enlaces) => `
 const pie = () => `
 <footer class="pie oscura">
   <!-- Fondo del pie: animación de la marca (public/video/marca.mp4), en silencio y en
-       bucle; un velo café la oscurece para que se lean los enlaces. -->
+       bucle; un velo azul marino la oscurece para que se lean los enlaces. -->
   <video class="pie-video" src="${import.meta.env.BASE_URL}video/marca.mp4" poster="${import.meta.env.BASE_URL}video/marca.webp" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="pie-arriba">
     <div class="pie-marca">

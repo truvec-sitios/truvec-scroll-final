@@ -8,29 +8,43 @@
   <meta name="description" content="Quiénes son Truvec e IFT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body data-pagina="nosotros">
 <div id="cabecera"></div>
 <main>
 <div class="encabezado">
-  <div class="encabezado-tarjeta" style="--foto: url(/img/obra1.webp)">
-    <ol class="migas" aria-label="Ruta"><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Empresa</a></li><li aria-current="page">Nosotros</li></ol>
+  <div class="encabezado-tarjeta">
     <h1>Nosotros</h1>
     <p>Truvec es la marca de techos de IFT.</p>
   </div>
 </div>
-<section class="seccion">
-  <div class="dos-columnas">
-    <div class="texto" data-entra>
-      <p class="etiqueta">Quiénes somos</p>
-      <h2 class="titulo">Techos hechos <em>para durar.</em></h2>
-      <p class="bajada">Truvec fabrica láminas de PVC, policarbonato y polipropileno para casas, bodegas y espacios abiertos.</p>
-      <p class="nota pendiente">Texto de ejemplo: falta la historia real de la empresa.</p>
+<!-- VIDEO INSTITUCIONAL (public/video/spot.mp4, 65 s, con sonido; spot-movil.mp4 en celular).
+     src/nosotros.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
+     El navegador sólo deja arrancar con sonido si la persona ya tocó la página: si no,
+     arranca en silencio y el botón «Activar sonido» lo enciende. -->
+<section class="seccion oscura seccion-spot" aria-labelledby="spot-titulo">
+  <header class="cabecera centrada" data-entra>
+    <p class="etiqueta">Video institucional</p>
+    <h2 class="titulo" id="spot-titulo">Truvec <em>en un minuto.</em></h2>
+    <p class="bajada">De la materia prima al techo terminado: la planta, el equipo y las láminas que salen de ella.</p>
+  </header>
+  <figure class="spot" data-entra>
+    <video class="spot-video" playsinline preload="none" poster="/video/spot.webp" aria-label="Video institucional de Truvec">
+      <source src="/video/spot-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/video/spot.mp4" type="video/mp4">
+    </video>
+    <div class="spot-controles">
+      <button type="button" class="spot-boton spot-sonido" aria-pressed="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-sin-sonido"/></svg><span>Activar sonido</span>
+      </button>
+      <button type="button" class="spot-boton spot-pausa" aria-label="Pausar el video">
+        <svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg>
+      </button>
     </div>
-    <img src="/img/obra2.webp" alt="Techo de teja de PVC terminado" loading="lazy" data-entra>
-  </div>
+    <div class="spot-avance" aria-hidden="true"><span></span></div>
+  </figure>
 </section>
 <!-- MISIÓN Y VISIÓN (referencia de Adelca): fotos de empleados en public/img/nuevas/ -->
 <section class="seccion oscura">
@@ -84,6 +98,6 @@
 </section>
 </main>
 <div id="pie"></div>
-<script type="module" src="/src/pagina.js"></script>
+<script type="module" src="/src/nosotros.js"></script>
 </body>
 </html>

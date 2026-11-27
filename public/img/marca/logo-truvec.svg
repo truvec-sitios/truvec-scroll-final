@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="titulo-logo">
+  <!-- Logo de Truvec redibujado en vector a partir del cierre del video de la marca
+       (fuentes/marca.mp4). Versión para fondos oscuros: letras blancas.
+       Colores medidos en ese video: verde #2BA84A, naranja #F58A45, teja #D6605A. -->
+  <title id="titulo-logo">Truvec · Más que un techo, un refugio de confort</title>
+  <defs>
+    <!-- Una teja: cuerpo, brillo arriba y sombra abajo. Las columnas siguen la caída del techo (skewX). -->
+    <pattern id="tejas" width="38" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(42)">
+      <rect width="38" height="30" fill="#D6605A"/>
+      <path d="M0 4 Q19 -3 38 4 V9 Q19 3 0 9 Z" fill="#E9877C"/>
+      <rect y="25" width="38" height="5" fill="#B5443E"/>
+      <rect x="36" width="2" height="30" fill="#C2504A"/>
+    </pattern>
+  </defs>
+  <!-- Techo de tejas (lado derecho) -->
+  <path d="M292 32 L548 34 L748 256 L488 256 Z" fill="url(#tejas)"/>
+  <!-- Franjas del lado izquierdo: verde por fuera, dos naranjas por dentro -->
+  <path d="M66 248 L284 44" fill="none" stroke="#2BA84A" stroke-width="22"/>
+  <path d="M112 252 L284 92 L456 252" fill="none" stroke="#F58A45" stroke-width="16"/>
+  <path d="M158 252 L284 140 L410 252" fill="none" stroke="#F58A45" stroke-width="7"/>
+  <!-- Ventana -->
+  <g fill="#F58A45">
+    <rect x="258" y="200" width="21" height="21"/><rect x="284" y="200" width="21" height="21"/>
+    <rect x="258" y="226" width="21" height="21"/><rect x="284" y="226" width="21" height="21"/>
+  </g>
+  <!-- Nombre y lema -->
+  <text x="372" y="396" text-anchor="middle" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="150" font-weight="400" letter-spacing="-4" fill="#FFFFFF">TRUVEC</text>
+  <text x="664" y="404" font-family="Arial, sans-serif" font-size="26" fill="#FFFFFF">®</text>
+  <text x="372" y="446" text-anchor="middle" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="600" fill="#FFFFFF">Más que un techo, un refugio de confort</text>
+</svg>

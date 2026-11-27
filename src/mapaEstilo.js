@@ -17,12 +17,12 @@
 // =============================================================================
 
 export const COLORES = {
-  superficie: '#3a2a1f',   // café de la cara de arriba
-  canto: '#2a1c13',        // café más oscuro del grosor
-  limite: '#f0b23a',       // amarillo dorado de las provincias
+  superficie: '#14344a',   // marino de la cara de arriba
+  canto: '#0b2230',        // marino más oscuro del grosor
+  limite: '#f58a45',       // naranja del logo en las provincias
   parroquia: '#4a3527',    // relleno de las parroquias de la ciudad elegida
   parroquiaActiva: '#6b4d38',
-  amarillo: '#f0b23a',     // marcadores y parroquia elegida
+  amarillo: '#f58a45',     // marcadores y parroquia elegida (naranja del logo)
 };
 
 const GROSOR = 7;   // capas del canto (cada una 1 px más abajo)
@@ -54,7 +54,7 @@ export function crearEstilo(base) {
         paint: {
           'fill-color': ['case',
             ['boolean', ['feature-state', 'elegida'], false], COLORES.parroquiaActiva,
-            ['boolean', ['feature-state', 'encima'], false], '#5c4332',
+            ['boolean', ['feature-state', 'encima'], false], '#2b4b61',
             COLORES.parroquia],
         },
       },
