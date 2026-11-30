@@ -11,6 +11,7 @@
 // Para cambiar un enlace del menú: sección 2. Para el pie: sección 3.
 // =============================================================================
 import { CATEGORIAS, PRODUCTOS, WHATSAPP } from './datos.js';
+import { reproducir } from './reproducir.js';
 
 const $ = (s, raiz = document) => raiz.querySelector(s);
 const $$ = (s, raiz = document) => [...raiz.querySelectorAll(s)];
@@ -160,8 +161,8 @@ const pie = () => `
 document.body.insertAdjacentHTML('afterbegin', ICONOS);
 $('#cabecera').outerHTML = cabecera();
 $('#pie').outerHTML = pie();
-// Con «movimiento reducido», el video del pie queda quieto en su último cuadro (el poster).
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('.pie-video').removeAttribute('autoplay');
+// El video del pie se mueve siempre, también con «movimiento reducido» (reproducir.js).
+reproducir($('.pie-video'), false);
 
 // ---------------------------------------------------------------------------
 // 4. COMPORTAMIENTO

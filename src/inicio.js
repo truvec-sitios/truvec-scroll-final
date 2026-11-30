@@ -11,6 +11,7 @@ import { WHATSAPP } from './datos.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cargarFotogramas, crearSecuencia } from './secuencia.js';
+import { reproducir } from './reproducir.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,7 +70,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // scroll elige el fotograma. Los textos .cap aparecen y se van según
 // data-tramo="inicio,fin". Mientras bajan los fotogramas se ve el primero de
 // fondo. Con «movimiento reducido» la escena no se fija: se reproduce sola,
-// en bucle, mientras está en pantalla, y los textos se turnan igual.
+// en bucle, mientras está en pantalla (pedido de Henry, 2026-11-30: siempre en
+// movimiento). Las leyendas se turnan igual, salvo en la portada, donde el título
+// queda fijo (antes se veía menos de un segundo por vuelta).
 // Mismo funcionamiento que la portada del sitio a (tejas2-pages-scroll).
 // ---------------------------------------------------------------------------
 // Envuelve cada palabra de los títulos de las escenas en <span class="palabra"><span>…
@@ -99,8 +102,11 @@ const partirPalabras = (titulo) => {
 
 // Leyendas de una escena: aparecen y se van en su tramo de la línea de tiempo tl.
 const armarLeyendas = (escena, tl) => {
+  // Con «movimiento reducido», la portada deja fijo su título (la primera leyenda).
+  const tituloFijo = quieto && escena.classList.contains('escena-portada');
   escena.querySelectorAll('[data-tramo]').forEach((el) => {
     const [a, b] = el.dataset.tramo.split(',').map(Number);
+    if (tituloFijo) return gsap.set(el, { autoAlpha: a > 0 ? 0 : 1 });
     const desde = quieto ? 0 : el.classList.contains('cap-der') ? 60 : -60;
     const palabras = quieto ? [] : partirPalabras(el.querySelector('h1, h2'));
     if (a > 0) {
@@ -118,7 +124,8 @@ const armarLeyendas = (escena, tl) => {
 // ---------------------------------------------------------------------------
 // POLIPROPILENO Y PLANTA EN CELULAR Y TABLET: en lugar del canvas va un <video> en bucle y sin
 // sonido (public/video/<carpeta>.mp4; <carpeta>-movil.mp4 en menos de 768 px), que se
-// reproduce mientras se ve al menos la mitad y se pausa al pasar a otra sección. Las
+// reproduce mientras se ve al menos la mitad y se pausa al pasar a otra sección (también
+// con «movimiento reducido»). Las
 // leyendas siguen el tiempo del video. El de polipropileno es el del sitio alternativo
 // (polimedio, medioes y poli1, 34 s). Si un video fuera corto, las leyendas se
 // reparten en varias vueltas para durar unos 8 s y que dé tiempo a leerlas.
@@ -151,7 +158,7 @@ const escenaConVideo = (escena) => {
   video.addEventListener('play', () => { cancelAnimationFrame(cuadro); seguir(); });
   video.addEventListener('pause', () => cancelAnimationFrame(cuadro));
   new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio >= 0.5) video.play().catch(() => {});
+    if (e.intersectionRatio >= 0.5) reproducir(video);
     else video.pause();
   }, { threshold: [0, 0.5] }).observe(escena);
 };

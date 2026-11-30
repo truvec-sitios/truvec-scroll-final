@@ -3,19 +3,21 @@
 // video se reproduce cuando al menos la mitad está en pantalla y se
 // pausa en cuanto sale. Si la persona lo pausó a mano, no vuelve a arrancar solo.
 // Primero intenta sonar; si el navegador no lo permite (nadie tocó la página
-// todavía), arranca en silencio y el botón «Activar sonido» lo enciende. Con
-// «movimiento reducido» no arranca solo.
+// todavía), arranca en silencio y el botón «Activar sonido» lo enciende. Arranca
+// solo también con «movimiento reducido» (pedido de Henry, 2026-11-30).
 // Marcado: figure.spot > video.spot-video + .spot-controles (botones .spot-sonido y
 // .spot-pausa) + .spot-avance > span.
 // =============================================================================
 import { $ } from './comun.js';
+import { reproducir as reproducirVideo, vigilar } from './reproducir.js';
 
 export function videoConSonido(figura) {
   const video = $('.spot-video', figura);
   const botonSonido = $('.spot-sonido', figura);
   const botonPausa = $('.spot-pausa', figura);
   const barra = $('.spot-avance span', figura);
-  let pausadoAMano = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pausadoAMano = false;
+  vigilar(video);   // si el archivo no carga, aparece «Reintentar»
 
   const usar = (boton, id) => $('use', boton).setAttribute('href', `#${id}`);
   const pintar = () => {
@@ -27,14 +29,14 @@ export function videoConSonido(figura) {
     figura.classList.toggle('sonando', !video.paused);
   };
 
+  // Lo que falte si tampoco arranca en silencio (botón, reintento, primer toque) lo
+  // resuelve reproducir.js.
   const reproducir = async () => {
-    try {
-      await video.play();
-    } catch (error) {
-      if (error.name !== 'NotAllowedError' || video.muted) return;
+    if (!video.muted) {
+      try { return await video.play(); } catch (error) { if (error.name !== 'NotAllowedError') return reproducirVideo(video); }
       video.muted = true;   // el navegador no deja sonar sin un toque: sigue en silencio
-      await video.play().catch(() => {});
     }
+    return reproducirVideo(video);
   };
 
   botonSonido.addEventListener('click', () => {

@@ -783,3 +783,12 @@ a.canal:hover { translate: 0 -3px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-entra] { opacity: 1; translate: none; }
 }
+
+/* Botón sobre el póster cuando un video no pudo arrancar solo o no cargó (reproducir.js),
+   abajo y al centro para no tapar los títulos; en los videos con sonido, arriba (abajo están sus controles).
+   Si el archivo no cargó, debajo del botón va una nota corta. */
+.video-aviso { position: absolute; left: 50%; bottom: 12%; translate: -50% 0; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 32px); }
+.video-aviso .boton { white-space: nowrap; background: rgba(0, 0, 0, .55); }
+.video-aviso-nota { margin: 0; max-width: 340px; padding: 6px 12px; border-radius: 10px; background: rgba(0, 0, 0, .55); font-size: 13px; line-height: 1.4; color: #fff; text-align: center; }
+.spot .video-aviso { bottom: auto; top: 10%; translate: -50% 0; }
+.video-aviso[hidden], .video-aviso-nota[hidden] { display: none; }
